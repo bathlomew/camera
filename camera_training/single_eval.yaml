@@ -1,0 +1,16 @@
+# Inside evaluate_mAP.py
+
+# ... (rest of configuration) ...
+
+# ⚠️ CHANGE THIS PATH TO POINT TO THE NEW CONFIGURATION FILE ⚠️
+DATA_YAML_PATH = 'single_eval.yaml'
+
+# ... (model loading) ...
+
+# 3. Run validation/evaluation on the 'test' split defined in single_eval.yaml
+metrics = model.val(
+    data=DATA_YAML_PATH,  # <-- Uses the new single_eval.yaml file
+    split='test'          # <-- Uses the 'test' entry defined in single_eval.yaml
+)
+
+# ... (rest of printing) ...

@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Auto-generated / backup
+* (Copy).py
+*~
+*.bak
+
+# Data + Images
+bead_labels/
+bead_measurements_auto/
+images/
+*.jpg
+*.png
+*.jpeg
+
+# YOLO / training artifacts
+camera_training/camera_training/images/
+camera_training/camera_training/labels/
+camera_training/runs/
+camera_training/live_test_snaps/
+camera_training/weld_bead_detector/
+camera_training/*.pt
+camera_training/*.weights
+camera_training/*.cache
+*.pt
+*.onnx
+*.tflite
+
+# Environment / build
+.env/
+.venv/
+venv/
+env/
+build/
+dist/

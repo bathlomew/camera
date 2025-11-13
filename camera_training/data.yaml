@@ -1,0 +1,12 @@
+# data.yaml content (Ensure no tabs, just spaces)
+# This is a comment, it's fine
+# Make sure no blank lines or spaces are above this line
+
+path: /home/bathlomew/camera/camera_training/camera_training 
+
+train: images/train
+val: images/val
+test: images/test  # <--- Ensure this line is added and correctly indented
+
+nc: 1
+names: ['weld_bead']

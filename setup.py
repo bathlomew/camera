@@ -1,40 +1,60 @@
 import cv2
+import os
+import time
 
-# Open the camera (use your external camera index, e.g., 2)
-cap = cv2.VideoCapture(0)
+# --- Configuration ---
+# Target directory for saving snapped images
+OUTPUT_DIR = "images"
+# Camera index (0 is usually the default webcam, change if using external)
+CAMERA_INDEX = 0
+
+# Ensure the output directory exists
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Open the camera
+cap = cv2.VideoCapture(CAMERA_INDEX)
 
 if not cap.isOpened():
-    print("❌ Cannot open camera")
+    print("❌ ERROR: Cannot open camera. Check if the camera is connected and the index is correct.")
     exit()
 
-print("Press 's' to select the region around your object and measure it.")
+print("Camera Feed is Live.")
+print(f"Press 's' to SNAP and save image to the '{OUTPUT_DIR}/' folder.")
+print("Press 'q' to QUIT the application.")
+
+frame_count = 0
 while True:
     ret, frame = cap.read()
     if not ret:
-        print("❌ Failed to grab frame")
+        print("❌ ERROR: Failed to grab frame from camera.")
         break
 
-    cv2.imshow("Camera Feed - Press 's' to select ROI", frame)
+    # Display the live feed
+    cv2.imshow("Weld Bead Capture Tool", frame)
 
     key = cv2.waitKey(1) & 0xFF
+    
     if key == ord('s'):
-        # Pause and let user draw rectangle
-        roi = cv2.selectROI("Select Object", frame, showCrosshair=True)
-        x, y, w, h = roi
-        print(f"ROI selected: x={x}, y={y}, width={w}, height={h}")
-
-        # Draw green rectangle for confirmation
-        cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 2)
-        cv2.imshow("Object Selected", frame)
-
-        # Calculate width and height in pixels
-        print(f"Object size (pixels): width={w}, height={h}")
-
-        cv2.waitKey(0)
-        break
+        # --- SNAP AND SAVE LOGIC ---
+        frame_count += 1
+        
+        # Create a unique filename using timestamp and frame count
+        timestamp = time.strftime("%Y%m%d_%H%M%S")
+        filename = f"bead_{timestamp}_{frame_count:04d}.jpg"
+        filepath = os.path.join(OUTPUT_DIR, filename)
+        
+        # Save the image
+        success = cv2.imwrite(filepath, frame)
+        
+        if success:
+            print(f"✅ SNAP: Saved image to {filepath}")
+        else:
+            print(f"❌ SAVE ERROR: Could not save image to {filepath}")
 
     elif key == ord('q'):
+        print("Quitting application.")
         break
 
+# Cleanup
 cap.release()
 cv2.destroyAllWindows()
